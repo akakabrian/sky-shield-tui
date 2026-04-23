@@ -1,0 +1,18 @@
+[project]
+name = "missile-command-tui"
+version = "0.1.0"
+description = "Terminal Missile Command with Textual — clean-room tribute to Atari's 1980 classic"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.80,<10",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["missile_command_tui"]
+
+[tool.setuptools.package-data]
+missile_command_tui = ["tui.tcss"]

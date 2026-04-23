@@ -1,0 +1,17 @@
+missile-command-tui
+===================
+
+This project is a clean-room terminal reimplementation of the arcade
+classic "Missile Command", originally designed by Dave Theurer and
+published by Atari, Inc. in 1980.
+
+No code, art, sound, or data was copied from the original game or
+any subsequent Atari-authored port. The implementation was
+reconstructed from publicly available design documentation, arcade
+service manuals, and third-party technical write-ups.
+
+All original code in this repository is Copyright (c) 2026 Brian Akaka
+and contributors, released under the MIT License (see LICENSE).
+
+"Missile Command" and all associated trademarks remain property of
+Atari Interactive, Inc.
