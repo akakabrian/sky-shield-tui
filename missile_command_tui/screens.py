@@ -54,6 +54,10 @@ class HelpScreen(ModalScreen[None]):
             yield Static(HELP_TEXT, id="help-content")
 
     def on_key(self, event) -> None:
+        # Consume the event so it doesn't bubble up to App-level bindings
+        # (e.g. `escape` → action_pause) after dismissal.
+        event.stop()
+        event.prevent_default()
         self.dismiss(None)
 
     def action_close(self) -> None:
@@ -78,6 +82,10 @@ class PauseScreen(ModalScreen[None]):
             )
 
     def on_key(self, event) -> None:
+        # Consume the event so it doesn't bubble up and re-trigger
+        # action_pause / action_fire on the App right after dismissal.
+        event.stop()
+        event.prevent_default()
         self.dismiss(None)
 
     def action_close(self) -> None:

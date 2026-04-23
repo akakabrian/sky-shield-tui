@@ -466,11 +466,19 @@ class MissileCommandApp(App):
     def action_pause(self) -> None:
         if self.engine.game_over:
             return
+        # If a PauseScreen is already on the stack (because the modal
+        # dismissed itself via its own binding, then this action fired
+        # from the app-level binding too), no-op: the dismiss callback
+        # is responsible for flipping engine.paused back off.
+        if any(isinstance(s, PauseScreen) for s in self.screen_stack):
+            return
         if not self.engine.paused:
             self.engine.toggle_pause()
             self.status_panel.refresh_panel()
             self.push_screen(PauseScreen(), lambda _r: self._resume_pause())
         else:
+            # Paused but no modal (shouldn't happen in practice — belt
+            # and suspenders for restart/new-game edges).
             self._resume_pause()
 
     def _resume_pause(self) -> None:

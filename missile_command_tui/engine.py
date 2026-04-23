@@ -416,7 +416,11 @@ class Engine:
     # --- ICBM step + MIRV + smart -------------------------------------
 
     def _step_icbms(self) -> None:
-        for icbm in self.icbms:
+        # Snapshot the list — _mirv_split appends warheads, and we don't
+        # want to step them on the tick they're born (CPython iterates by
+        # index, so a live list would feed newly-appended warheads into
+        # the same loop).
+        for icbm in list(self.icbms):
             if not icbm.alive:
                 continue
             # Smart bomb: adjust heading away from nearby explosions.
@@ -537,7 +541,7 @@ class Engine:
             ix, iy = icbm.x, icbm.y
             for ex in self.explosions:
                 if ex.age >= EXPLOSION_GROW_TICKS + EXPLOSION_FADE_TICKS // 2:
-                    # Fading — still lethal but just barely.
+                    # Past the halfway point of the fade — no longer lethal.
                     continue
                 r = ex.radius()
                 if r < 0.5:
@@ -557,10 +561,7 @@ class Engine:
             if icbm.y >= GROUND_Y:
                 self._ground_impact(icbm)
 
-        # Clean up dead ICBMs but keep them around for one more render tick
-        # so the trail flashes (the render layer reads `alive=False`).
-        self.icbms = [i for i in self.icbms if i.alive or len(i.trail) < 100]
-        # Actually just drop dead ones — rendering picks up explosion anyway.
+        # Drop dead ICBMs and ABMs — rendering picks up the explosion anyway.
         self.icbms = [i for i in self.icbms if i.alive]
         self.abms = [a for a in self.abms if a.alive]
 
