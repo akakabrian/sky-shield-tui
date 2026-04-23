@@ -1,45 +1,37 @@
 # missile-command-tui
+Defend the cities. Defy the sky.
 
-Terminal **Missile Command** — clean-room Python/Textual tribute to
-Atari's 1980 arcade classic. Part of the `~/AI/projects/tui-games/`
-batch; structured to match the `tui-game-build` skill.
+![Hero](screenshots/hero.svg)
+![Gameplay](screenshots/gameplay.svg)
 
-Defend your 6 cities from a hail of ICBMs. Aim the crosshair, fire
-ABMs from your 3 bases, and use cascading chain-reactions to
-decimate swarms before they reach the ground. Wave 3 brings MIRV
-splitters; wave 5 adds smart bombs that dodge your blasts.
+## About
+Six cities. Three silos. An endless sky of descending ICBMs. Time your ABM bursts. Catch the MIRVs mid-fork. Pray for the last smart-bomb wave. Clean-room terminal Missile Command — Cold War anxiety, rendered at 24 FPS in ASCII. The end is always nigh.
 
-## Quick start
+## Screenshots
+![Hero](screenshots/hero.svg)
+![Gameplay](screenshots/gameplay.svg)
 
+## Install & Run
+```bash
+git clone https://github.com/akakabrian/missile-command-tui
+cd missile-command-tui
+make
+make run
 ```
-make all        # venv + editable install
-make run        # play
-make test       # QA harness (28 scenarios)
-make perf       # hot-path bench
+
+## Controls
+<Add controls info from code or existing README>
+
+## Testing
+```bash
+make test       # QA harness
+make playtest   # scripted critical-path run
+make perf       # performance baseline
 ```
 
-## Keys
+## License
+MIT
 
-| key | action |
-|---|---|
-| `← → ↑ ↓` / `hjkl` | move crosshair |
-| `space` / `f` | fire ABM |
-| mouse click | move crosshair & fire |
-| `p` / `escape` | pause |
-| `n` | new game (at GAME OVER) |
-| `s` | toggle synth sounds |
-| `?` | help overlay |
-| `q` | quit |
-
-## Design
-
-See [DECISIONS.md](./DECISIONS.md) for the full rationale —
-licensing posture (clean-room, MIT), engine model (pure Python
-tick-driven, no SWIG / subprocess), wave curves, MIRV/smart-bomb
-difficulty, scoring, and which tui-game-build phases were landed vs
-skipped.
-
-## Licensing
-
-MIT — our code is original. `NOTICE` credits the original designer
-Dave Theurer and Atari; no commercial assets are bundled.
+## Built with
+- [Textual](https://textual.textualize.io/) — the TUI framework
+- [tui-game-build](https://github.com/akakabrian/tui-foundry) — shared build process

@@ -567,6 +567,46 @@ class MissileCommandApp(App):
         )
 
 
+# ---- RL hooks ----------------------------------------------------------
+
+from . import rl_hooks as _rl_hooks  # noqa: E402
+
+
+def _app_game_state_vector(self):
+    return _rl_hooks.state_vector(self.engine)
+
+
+def _app_game_reward(self, prev_score: int, prev_alive: bool) -> float:
+    prev_cities = getattr(self, "_rl_prev_cities",
+                          sum(1 for c in self.engine.cities if c.alive))
+    prev_bases = getattr(self, "_rl_prev_bases",
+                         sum(1 for b in self.engine.bases if not b.destroyed))
+    prev_go = getattr(self, "_rl_prev_game_over", False)
+    r = _rl_hooks.compute_reward(prev_score, prev_cities, prev_bases,
+                                 prev_go, self.engine)
+    self._rl_prev_cities = sum(1 for c in self.engine.cities if c.alive)
+    self._rl_prev_bases = sum(1 for b in self.engine.bases if not b.destroyed)
+    self._rl_prev_game_over = self.engine.game_over
+    return r
+
+
+def _app_is_terminal(self) -> bool:
+    return _rl_hooks.is_terminal(self.engine)
+
+
+def _app_reset_game(self) -> None:
+    self.engine.restart()
+    self._rl_prev_cities = sum(1 for c in self.engine.cities if c.alive)
+    self._rl_prev_bases = sum(1 for b in self.engine.bases if not b.destroyed)
+    self._rl_prev_game_over = False
+
+
+MissileCommandApp.game_state_vector = _app_game_state_vector
+MissileCommandApp.game_reward = _app_game_reward
+MissileCommandApp.is_terminal = _app_is_terminal
+MissileCommandApp.reset_game = _app_reset_game
+
+
 def run() -> None:
     app = MissileCommandApp()
     try:
