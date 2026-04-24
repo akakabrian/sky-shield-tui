@@ -1,4 +1,4 @@
-"""Textual app for missile-command-tui.
+"""Textual app for sky-shield-tui.
 
 Layout: FieldView takes most of the screen; a right-rail StatusPanel
 shows score / high score / wave / cities / ammo per base. Flash bar

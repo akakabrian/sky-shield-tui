@@ -1,4 +1,4 @@
-# missile-command-tui — Design Decisions
+# sky-shield-tui — Design Decisions
 
 Clean-room terminal port of Atari's 1980 arcade classic **Missile
 Command** (Dave Theurer / Atari). Records the judgment calls made
@@ -170,7 +170,7 @@ game-over modal has explicit `n` = new game, `q` = quit.
 
 ## 10. Persistence
 
-Stored in `$XDG_DATA_HOME/missile-command-tui/state.json`:
+Stored in `$XDG_DATA_HOME/sky-shield-tui/state.json`:
 
     {
       "high_score": 123450,
@@ -183,7 +183,7 @@ pause across sessions.
 ## 11. Stage-7 phases implemented vs skipped
 
 Following the `tui-game-build` skill's phased polish. For
-missile-command-tui we landed:
+sky-shield-tui we landed:
 
 * **Phase A (UI beauty)** — distinct colours per entity type, ICBM
   trails in dim red, explosions in bright yellow→orange gradient,
@@ -212,7 +212,7 @@ Skipped with rationale:
 
 ## 12. Reference layout match
 
-Package name `missile_command_tui`. Files modeled on
+Package name `sky_shield_tui`. Files modeled on
 space-invaders-tui's tick-driven engine + 2048-tui's app / tiles /
 screens / sounds split. Tests: `qa.py` with Pilot scenarios,
 `perf.py` with bench targets. Sibling projects in

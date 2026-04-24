@@ -1,4 +1,4 @@
-"""RL exposure hooks for missile-command-tui.
+"""RL exposure hooks for sky-shield-tui.
 
 State vector (compact float32):
     [0..3]   cursor_x/W, cursor_y/H, wave/10, score/5000

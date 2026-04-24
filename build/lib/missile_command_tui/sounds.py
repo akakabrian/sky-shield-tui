@@ -1,4 +1,4 @@
-"""Optional synth sounds for missile-command-tui — short blips on fire /
+"""Optional synth sounds for sky-shield-tui — short blips on fire /
 explode / city-lost / wave-clear / game-over.
 
 Same pattern as space-invaders-tui: stdlib ``wave`` synth, fire-and-forget
@@ -27,7 +27,7 @@ for _cmd in ("paplay", "aplay", "afplay"):
 
 def _runtime_dir() -> Path:
     base = os.environ.get("XDG_RUNTIME_DIR") or os.environ.get("TMPDIR") or "/tmp"
-    d = Path(base) / "missile-command-tui-sounds"
+    d = Path(base) / "sky-shield-tui-sounds"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

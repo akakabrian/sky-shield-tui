@@ -1,6 +1,6 @@
 """Persistence — high score + sound toggle.
 
-Stored in `$XDG_DATA_HOME/missile-command-tui/state.json`.
+Stored in `$XDG_DATA_HOME/sky-shield-tui/state.json`.
 Schema:
 
     {
@@ -19,8 +19,8 @@ from typing import Any
 def _data_dir() -> Path:
     base = os.environ.get("XDG_DATA_HOME")
     if base:
-        return Path(base) / "missile-command-tui"
-    return Path.home() / ".local" / "share" / "missile-command-tui"
+        return Path(base) / "sky-shield-tui"
+    return Path.home() / ".local" / "share" / "sky-shield-tui"
 
 
 def state_path() -> Path:

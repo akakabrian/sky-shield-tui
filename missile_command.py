@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import argparse
 
-from missile_command_tui.app import run
+from sky_shield_tui.app import run
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="missile-command-tui")
+    p = argparse.ArgumentParser(prog="sky-shield-tui")
     p.parse_args()
     run()
 

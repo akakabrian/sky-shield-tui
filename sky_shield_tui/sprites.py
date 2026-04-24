@@ -1,4 +1,4 @@
-"""Glyphs + pre-parsed styles for missile-command-tui.
+"""Glyphs + pre-parsed styles for sky-shield-tui.
 
 Palette leans on the arcade's vector-on-black look: near-black background,
 cyan cities, green bases, red incoming, yellow ABM trails, hot-orange

@@ -1,4 +1,4 @@
-# missile-command-tui screenshots
+# sky-shield-tui screenshots
 
 ![hero](hero.svg)
 

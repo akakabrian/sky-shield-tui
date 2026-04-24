@@ -1,4 +1,4 @@
-# missile-command-tui
+# sky-shield-tui
 Defend the cities. Defy the sky.
 
 ![Hero](screenshots/hero.svg)
@@ -13,8 +13,8 @@ Six cities. Three silos. An endless sky of descending ICBMs. Time your ABM burst
 
 ## Install & Run
 ```bash
-git clone https://github.com/akakabrian/missile-command-tui
-cd missile-command-tui
+git clone https://github.com/akakabrian/sky-shield-tui
+cd sky-shield-tui
 make
 make run
 ```

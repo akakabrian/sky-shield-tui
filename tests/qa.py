@@ -20,8 +20,8 @@ from typing import Awaitable, Callable
 
 os.environ["XDG_DATA_HOME"] = _tempfile.mkdtemp(prefix="missile-cmd-qa-")
 
-from missile_command_tui.app import MissileCommandApp  # noqa: E402
-from missile_command_tui.engine import (  # noqa: E402
+from sky_shield_tui.app import MissileCommandApp  # noqa: E402
+from sky_shield_tui.engine import (  # noqa: E402
     AMMO_PER_WAVE,
     BASE_SLOTS,
     CITY_SLOTS,
@@ -33,7 +33,7 @@ from missile_command_tui.engine import (  # noqa: E402
     Explosion,
     Icbm,
 )
-from missile_command_tui import state as state_mod  # noqa: E402
+from sky_shield_tui import state as state_mod  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
@@ -350,7 +350,7 @@ async def s_pause_halts_sim(app, pilot):
 
 
 async def s_help_screen_opens(app, pilot):
-    from missile_command_tui.screens import HelpScreen
+    from sky_shield_tui.screens import HelpScreen
     await pilot.press("question_mark")
     await pilot.pause()
     assert isinstance(app.screen, HelpScreen), \
@@ -361,7 +361,7 @@ async def s_help_screen_opens(app, pilot):
 
 
 async def s_gameover_screen_appears(app, pilot):
-    from missile_command_tui.screens import GameOverScreen
+    from sky_shield_tui.screens import GameOverScreen
     for c in app.engine.cities:
         c.alive = False
     app._sim_tick()

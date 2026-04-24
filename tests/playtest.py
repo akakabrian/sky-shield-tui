@@ -18,13 +18,13 @@ from pathlib import Path
 
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="missile-cmd-playtest-")
 
-from missile_command_tui.app import MissileCommandApp  # noqa: E402
-from missile_command_tui.engine import (  # noqa: E402
+from sky_shield_tui.app import MissileCommandApp  # noqa: E402
+from sky_shield_tui.engine import (  # noqa: E402
     GROUND_Y,
     Explosion,
     Icbm,
 )
-from missile_command_tui.screens import PauseScreen  # noqa: E402
+from sky_shield_tui.screens import PauseScreen  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
