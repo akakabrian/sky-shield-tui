@@ -1,4 +1,7 @@
 # sky-shield-tui
+
+> Inspired by Missile Command (1980, Atari). Trademarks belong to their respective owners. Unaffiliated fan project.
+
 Defend the cities. Defy the sky.
 
 ![Hero](screenshots/hero.svg)
